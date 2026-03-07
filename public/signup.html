@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>CarePlus Signup</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{display:flex;justify-content:center;align-items:center;height:100vh;
+background:linear-gradient(135deg,rgb(32, 30, 30));font-family:Poppins}
+.box{
+background:#fff;padding:40px;border-radius:25px;width:380px;
+box-shadow:0 25px 50px rgba(65, 60, 60, 0.3);text-align:center
+}
+input{
+width:100%;padding:12px;margin:10px 0;border-radius:12px;
+border:1px solid #ccc
+}
+button{
+width:100%;padding:12px;border:none;border-radius:30px;
+background:red;color:#fff;font-size:16px
+}
+.eye{cursor:pointer;float:right;margin-top:-38px;margin-right:15px}
+</style>
+</head>
+
+<body>
+<div class="box">
+<h2 style="font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;">CREATE ACCOUNT!</h2>
+
+<input id="name" placeholder="Enter Full Name" onkeydown="next(event,'email')">
+<input id="email" placeholder="Enter Email" onkeydown="next(event,'phone')">
+<input id="phone" placeholder="Enter Phone" onkeydown="next(event,'password')">
+<input id="password" type="password" placeholder="Enter Password">
+<span class="eye" onclick="toggle()">👁</span>
+
+<button onclick="signup()">Signup</button>
+</div>
+
+<script>
+function next(e,id){
+if(e.key==="Enter") document.getElementById(id).focus();
+}
+
+function toggle(){
+const p=document.getElementById("password");
+p.type=p.type==="password"?"text":"password";
+}
+
+async function signup(){
+
+const user={
+  name: document.getElementById("name").value,
+  email: document.getElementById("email").value,
+  phone: document.getElementById("phone").value,
+  password: document.getElementById("password").value
+};
+
+const res = await fetch("/api/signup",{
+  method:"POST",
+  headers:{
+    "Content-Type":"application/json"
+  },
+  body:JSON.stringify(user)
+});
+
+const data = await res.json();
+
+if(data.success){
+  alert("Signup successful");
+  window.location.href="login.html";
+}else{
+  alert(data.message);
+}
+
+}
+</script>
+</body>
+</html>
